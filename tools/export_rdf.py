@@ -61,6 +61,15 @@ SCHEMES = {
 }
 
 
+#: Data keys that share their name with a prefix in the context. JSON-LD reads
+#: such a key as a term whose IRI is the bare prefix, so `aop: "aop:591"` came
+#: out as `<https://identifiers.org/aop/> "aop:591"`, a predicate that means
+#: nothing and a string instead of the AOP's IRI. Each one is renamed at export
+#: time to a key the context maps properly; the data and the JSON API keep the
+#: short name.
+ALIASES = {"aop": "aop_iri"}
+
+
 def collect_keys(node, found: set) -> None:
     if isinstance(node, dict):
         for key, value in node.items():
@@ -76,7 +85,7 @@ def strip(node):
     """Drop bookkeeping keys, and empty bodies: an annotation page is pure
     front matter, and `bopv:body ""` asserts nothing."""
     if isinstance(node, dict):
-        return {k: strip(v) for k, v in node.items()
+        return {ALIASES.get(k, k): strip(v) for k, v in node.items()
                 if k != "source_path" and not (k == "body_markdown" and v == "")}
     if isinstance(node, list):
         return [strip(v) for v in node]
@@ -119,8 +128,14 @@ def main() -> int:
     # --- the guard --------------------------------------------------------
     keys: set[str] = set()
     collect_keys(dump, keys)
-    defined = {k for k in context if not k.startswith(("@", "_comment"))}
-    unmapped = sorted(k for k in keys if k not in defined and k not in EXCLUDED)
+    # A bare prefix ("aop": "https://identifiers.org/aop/") is not a meaning for
+    # a key, so it does not count as defined; a key is checked under the name it
+    # is exported with.
+    prefixes = {k for k, v in context.items()
+                if isinstance(v, str) and not v.startswith("@")}
+    defined = {k for k in context if not k.startswith(("@", "_comment"))} - prefixes
+    unmapped = sorted(k for k in keys
+                      if ALIASES.get(k, k) not in defined and k not in EXCLUDED)
     if unmapped:
         print("These keys appear in the data but have no meaning in "
               "assets/context.jsonld:", file=sys.stderr)

@@ -88,25 +88,35 @@ modulating_factors:
     comment: "Benefits depend on what follows the fast. Reintroducing ultra-processed or high-sugar food can reverse the improvement."
 
 # --- crosswalk to AOP-Wiki ------------------------------------------------
-# Verified against AOP-Wiki RDF release 2026.11.21. These nine AOPs all
-# terminate in hepatic steatosis, which is what this BOP resolves.
+# Verified against AOP-Wiki RDF release 2026.11.28 and the live AOP-Wiki
+# (2026-12-02). Rule: an AOP is listed when its adverse outcome is liver
+# steatosis (KE 459, or KE 345 in AOP 34) or a later stage of the same disease,
+# non-alcoholic fatty liver disease (AOP 591) or steatohepatitis (AOP 213).
+# AOPs 59 and 650 name hepatic steatosis in their titles but record no adverse
+# outcome in AOP-Wiki (59 has one KE, 650 none), so they are left out.
 related_aops:
   - {aop: "aop:34",  relation: counteracts, note: "LXR activation leading to hepatic steatosis"}
+  - {aop: "aop:36",  relation: counteracts, note: "Peroxisomal fatty acid beta-oxidation inhibition leading to steatosis"}
   - {aop: "aop:57",  relation: counteracts, note: "AhR activation leading to hepatic steatosis"}
   - {aop: "aop:58",  relation: counteracts, note: "NR1I3 (CAR) suppression leading to hepatic steatosis"}
-  - {aop: "aop:59",  relation: counteracts, note: "HNF4alpha suppression leading to hepatic steatosis"}
   - {aop: "aop:60",  relation: counteracts, note: "NR1I2 (PXR) activation leading to hepatic steatosis"}
   - {aop: "aop:61",  relation: counteracts, note: "NFE2L2/FXR activation leading to hepatic steatosis"}
   - {aop: "aop:62",  relation: counteracts, note: "AKT2 activation leading to hepatic steatosis"}
+  - {aop: "aop:213", relation: counteracts, note: "Inhibition of fatty acid beta-oxidation leading to nonalcoholic steatohepatitis (NASH)"}
+  - {aop: "aop:232", relation: counteracts, note: "NFE2/Nrf2 repression to steatosis"}
   - {aop: "aop:318", relation: counteracts, note: "Glucocorticoid receptor activation leading to hepatic steatosis"}
-  - {aop: "aop:650", relation: counteracts, note: "Polystyrene nanoplastic-induced PPAR signaling dysregulation leading to hepatic steatosis"}
+  - {aop: "aop:517", relation: counteracts, note: "Pregnane X receptor (PXR) activation leads to liver steatosis"}
+  - {aop: "aop:518", relation: counteracts, note: "Liver X receptor (LXR) activation leads to liver steatosis"}
+  - {aop: "aop:529", relation: counteracts, note: "Xenobiotic binding to PPARs causes dysregulation of lipid metabolism leading to liver steatosis"}
+  - {aop: "aop:591", relation: counteracts, note: "DBDPE-induced DNA damage in liver leading to non-alcoholic fatty liver disease via liver steatosis"}
+  - {aop: "aop:653", relation: counteracts, note: "Inhibition of microsomal triglyceride transfer protein leads to steatosis"}
 
 references:
   - {doi: "10.1155/jnme/3190642", pmid: "41970466", pmcid: "PMC13063385", citation: "Mesnage R, Buchinger V. Beneficial Outcome Pathways: A New Mechanistic Framework to Map the Health Effects of Fasting in Metabolic Dysfunction-Associated Steatotic Liver Disease. J Nutr Metab. 2026;2026:3190642."}
 curators:
   - {name: "Marvin Martens", orcid: "0000-0003-2230-0840", github: marvinm2}
 created:  2026-11-26
-modified: 2026-11-26
+modified: 2026-12-02
 license: "CC0-1.0"
 ---
 
@@ -170,7 +180,8 @@ fast. Uncontrolled type 1 diabetes risks unrestrained ketone accumulation and ke
 
 ## Relationship to AOP-Wiki
 
-Nine AOPs in AOP-Wiki release 2026.11.21 terminate in hepatic steatosis, and all nine are
+Fifteen AOPs in AOP-Wiki (RDF release 2026.11.28) end in liver steatosis or in a later stage of
+the same disease, non-alcoholic fatty liver disease or steatohepatitis, and all fifteen are
 recorded above as pathways this BOP counteracts. That convergence is worth dwelling on: a
 single beneficial pathway can act against a whole family of adverse ones that begin from
 quite different molecular initiating events.
@@ -178,7 +189,9 @@ quite different molecular initiating events.
 Two event-level crosswalks are recorded. `BOPE:0007` **is** AOP-Wiki key event 1312, "Increase,
 Fatty acid beta-oxidation", reused rather than re-minted, and its adverse mirror is key event 179.
 `BOPE:0013` has no identity match, because AOP-Wiki has no event for the resolution of steatosis;
-its mirror is key event 459, "Increase, Liver steatosis", which appears in 22 AOPs.
+its mirror is key event 459, "Increase, Liver steatosis", which appears in 16 AOPs. Two of those,
+AOPs 285 and 494, pass through steatosis on the way to liver injury and fibrosis rather than ending
+in it, so they are not listed as counteracted.
 
 ## Curation notes
 
