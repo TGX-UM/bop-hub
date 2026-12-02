@@ -165,17 +165,17 @@
     "biological_level": {
       "@id": "ncit:C25664"
     },
-    "_comment_bioevent": "AOP-Wiki RDF does not put the triple on the key event directly: it hangs an aopo:BiologicalEvent node off aopo:hasBiologicalEvent carrying obo:GO_0008150 (process), obo:PATO_0001241 (object) and obo:PATO_0000001 (action). BOP-Hub keeps the flat form, so these three are not join-compatible with AOP-Wiki as they stand; reshaping to a bioevent node is a content change, not a context change.",
+    "_comment_bioevent": "Mapped to the predicates AOP-Wiki RDF puts directly on a key event: obo:GO_0008150 (process), obo:PATO_0001241 (object) and obo:PATO_0000001 (action), checked against release 2026.11.28. AOP-Wiki RDF also repeats the triple on an aopo:BiologicalEvent node (aopo:hasProcess, aopo:hasObject, aopo:hasAction); BOP-Hub does not model that node. Process and object values are ontology IRIs on both sides and join directly. AOP-Wiki gives the action as a literal ('increased', 'decreased') where BOP-Hub uses a PATO IRI, so a query that joins on action has to map between the two.",
     "process": {
-      "@id": "aopo:has_process",
+      "@id": "obo:GO_0008150",
       "@type": "@id"
     },
     "object": {
-      "@id": "aopo:has_object",
+      "@id": "obo:PATO_0001241",
       "@type": "@id"
     },
     "action": {
-      "@id": "aopo:has_action",
+      "@id": "obo:PATO_0000001",
       "@type": "@id"
     },
     "measurement_methods": {
@@ -277,6 +277,10 @@
     "related_aops": {
       "@id": "bopv:relatedAop",
       "@container": "@set"
+    },
+    "aop_iri": {
+      "@id": "bopv:aop",
+      "@type": "@id"
     },
     "relation": {
       "@id": "bopv:aopRelation",
